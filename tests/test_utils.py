@@ -1011,3 +1011,16 @@ def test_should_bypass_proxies_win_registry_ProxyOverride_value(monkeypatch):
     monkeypatch.setattr(winreg, "OpenKey", OpenKey)
     monkeypatch.setattr(winreg, "QueryValueEx", QueryValueEx)
     assert should_bypass_proxies("http://example.com/", None) is False
+
+
+def test_guess_filename_bytes():
+    class MyFile:
+        name = b"<stdin>"
+
+    assert guess_filename(MyFile()) is None
+
+def test_guess_filename_valid_bytes():
+    class MyFile:
+        name = b"document.txt"
+
+    assert guess_filename(MyFile()) == b"document.txt"
